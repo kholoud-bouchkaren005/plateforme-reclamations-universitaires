@@ -1,0 +1,7 @@
+const [host, port] = process.argv.slice(2)
+const socket = new (await import('node:net')).Socket()
+socket.setTimeout(2000)
+socket.once('connect', () => process.exit(0))
+socket.once('error', () => process.exit(1))
+socket.once('timeout', () => process.exit(1))
+socket.connect(Number(port), host)

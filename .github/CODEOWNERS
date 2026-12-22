@@ -1,0 +1,7 @@
+# Remplacer ces exemples par les identifiants GitHub r?els de l??quipe.
+# Les comptes sont des valeurs documentaires, pas des secrets.
+* @github-kholoud
+/backend/ @github-aimad
+/frontend/ @github-souad
+/.github/ @github-kholoud
+/docs/ @github-nihal

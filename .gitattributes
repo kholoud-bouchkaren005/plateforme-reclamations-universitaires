@@ -1,0 +1,9 @@
+* text=auto eol=lf
+frontend/src/api/schema.d.ts linguist-generated=true
+backend/openapi/schema.yml linguist-generated=true
+frontend/package-lock.json linguist-generated=true
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.ico binary
+*.woff2 binary

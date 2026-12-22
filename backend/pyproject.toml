@@ -1,0 +1,34 @@
+[project]
+name = "reclamations-universitaires"
+version = "0.1.0"
+description = "Plateforme Web de gestion et de suivi des r?clamations universitaires"
+requires-python = ">=3.14"
+
+[tool.ruff]
+line-length = 100
+target-version = "py314"
+extend-exclude = ["apps/*/migrations"]
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "DJ", "C4", "SIM"]
+[tool.ruff.lint.isort]
+known-first-party = ["apps", "config"]
+[tool.ruff.lint.per-file-ignores]
+"config/settings/*.py" = ["F403", "F405"]
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings.test"
+python_files = ["test_*.py"]
+pythonpath = ["."]
+testpaths = ["apps", "tests"]
+addopts = "-ra --strict-markers --strict-config -m 'not e2e'"
+markers = ["unit: isolated unit test", "integration: multi-layer integration test", "e2e: browser end-to-end tests"]
+[tool.coverage.run]
+branch = true
+source = ["apps", "config"]
+omit = ["*/migrations/*", "*/tests/*", "*/conftest.py", "config/wsgi.py", "config/asgi.py"]
+[tool.coverage.report]
+fail_under = 80
+show_missing = true
+skip_covered = true
+exclude_also = ["if TYPE_CHECKING:", "raise NotImplementedError"]
+[tool.bandit]
+exclude_dirs = ["tests", "apps/*/tests", "apps/*/migrations"]
