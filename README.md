@@ -55,3 +55,32 @@ Pour travailler s?par?ment, lancer `docker compose up -d db api` ou `docker comp
 - `docs/`: notes maintenues avec le code
 
 Le socle ne contient pas encore de fonctionnalit?s m?tier. Les migrations, contrat OpenAPI et types g?n?r?s sont produits au fil de l?impl?mentation des mod?les et routes.
+
+## Tests et qualité
+
+À lancer depuis la racine, avec les conteneurs démarrés.
+
+```powershell
+# Backend : style, tests avec couverture (80 % minimum), sécurité
+docker compose exec api ruff check . --fix
+docker compose exec api ruff format .
+docker compose exec api pytest --cov=apps --cov=config --cov-branch
+docker compose exec api bandit -c pyproject.toml -r apps config
+docker compose exec api pip-audit -r requirements/base.txt --ignore-vuln CVE-2026-137940
+
+# Frontend : style, types, tests, sécurité
+docker compose exec web npx prettier --write .
+docker compose exec web npm run lint
+docker compose exec web npm run typecheck
+docker compose exec web npm test
+docker compose exec web npm audit --audit-level=high
+
+# Après une modification de l'API : contrat, puis types du frontend
+docker compose exec api python manage.py spectacular --file openapi/schema.yml --validate
+docker compose run --rm -v "${PWD}/backend/openapi:/backend/openapi" web npm run gen:api
+
+# Recherche de secrets
+docker run --rm -v "${PWD}:/repo" ghcr.io/gitleaks/gitleaks:v8.24.2 git /repo
+```
+
+La CVE-2026-137940 (Pillow) est ignorée temporairement, faute de correctif. À revoir dans SCRUM-92.

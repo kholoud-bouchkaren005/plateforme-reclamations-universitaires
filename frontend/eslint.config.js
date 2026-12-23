@@ -9,6 +9,21 @@ export default defineConfig([
   js.configs.recommended,
   tseslint.configs.recommended,
   reactHooks.configs.flat.recommended,
-  { files: ['**/*.{ts,tsx}'], languageOptions: { globals: globals.browser }, rules: { 'no-restricted-syntax': ['error', { selector: "JSXAttribute[name.name='dangerouslySetInnerHTML']", message: 'dangerouslySetInnerHTML is interdit (risque XSS).' }] } },
-  { files: ['vite.config.ts', 'playwright.config.ts', 'e2e/**', 'eslint.config.js'], languageOptions: { globals: globals.node } },
+  {
+    files: ['**/*.{ts,tsx}'],
+    languageOptions: { globals: globals.browser },
+    rules: {
+      'no-restricted-syntax': [
+        'error',
+        {
+          selector: "JSXAttribute[name.name='dangerouslySetInnerHTML']",
+          message: 'dangerouslySetInnerHTML is interdit (risque XSS).',
+        },
+      ],
+    },
+  },
+  {
+    files: ['vite.config.ts', 'playwright.config.ts', 'e2e/**', 'eslint.config.js'],
+    languageOptions: { globals: globals.node },
+  },
 ])

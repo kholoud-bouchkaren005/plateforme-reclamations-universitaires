@@ -1,0 +1,7 @@
+openapi: 3.0.3
+info:
+  title: API Réclamations universitaires
+  version: 1.0.0
+  description: Contrat de l'API REST consommée par la SPA React.
+paths: {}
+components: {}
