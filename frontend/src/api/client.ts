@@ -1,9 +1,29 @@
 export class ApiError extends Error {
-  constructor(public readonly status: number, message: string) { super(message); this.name = 'ApiError' }
+  constructor(
+    public readonly status: number,
+    message: string,
+  ) {
+    super(message)
+    this.name = 'ApiError'
+  }
 }
 
 function csrfToken(): string | undefined {
-  return document.cookie.split('; ').find((item) => item.startsWith('reclamations_csrftoken='))?.split('=').slice(1).join('=')
+  return document.cookie
+    .split('; ')
+    .find((item) => item.startsWith('reclamations_csrftoken='))
+    ?.split('=')
+    .slice(1)
+    .join('=')
+}
+
+export function buildApiUrl(path: string): string {
+  const baseUrl = import.meta.env.VITE_API_URL?.trim().replace(/\/+$/, '')
+  if (!baseUrl || /^https?:\/\//i.test(path)) {
+    return path
+  }
+  const normalizedPath = path.startsWith('/') ? path : `/${path}`
+  return `${baseUrl}${normalizedPath}`
 }
 
 export async function apiFetch<T>(path: string, init: RequestInit = {}): Promise<T> {
@@ -13,7 +33,11 @@ export async function apiFetch<T>(path: string, init: RequestInit = {}): Promise
     const token = csrfToken()
     if (token) headers.set('X-CSRFToken', decodeURIComponent(token))
   }
-  const response = await fetch(path, { ...init, headers, credentials: 'same-origin' })
+  const response = await fetch(buildApiUrl(path), {
+    ...init,
+    headers,
+    credentials: 'same-origin',
+  })
   if (!response.ok) throw new ApiError(response.status, `API request failed (${response.status})`)
   if (response.status === 204) return undefined as T
   return response.json() as Promise<T>
