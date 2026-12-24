@@ -6,7 +6,15 @@ import App from './App'
 
 describe('App', () => {
   it('renders the project landing page', () => {
-    render(<QueryClientProvider client={new QueryClient()}><BrowserRouter><App /></BrowserRouter></QueryClientProvider>)
-    expect(screen.getByRole('heading', { name: /plateforme de r?clamations universitaires/i })).toBeInTheDocument()
+    render(
+      <QueryClientProvider client={new QueryClient()}>
+        <BrowserRouter>
+          <App />
+        </BrowserRouter>
+      </QueryClientProvider>,
+    )
+    expect(
+      screen.getByRole('heading', { name: /plateforme de réclamations universitaires/i }),
+    ).toBeInTheDocument()
   })
 })

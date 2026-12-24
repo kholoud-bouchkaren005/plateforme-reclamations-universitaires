@@ -1,9 +1,20 @@
 export class ApiError extends Error {
-  constructor(public readonly status: number, message: string) { super(message); this.name = 'ApiError' }
+  constructor(
+    public readonly status: number,
+    message: string,
+  ) {
+    super(message)
+    this.name = 'ApiError'
+  }
 }
 
 function csrfToken(): string | undefined {
-  return document.cookie.split('; ').find((item) => item.startsWith('reclamations_csrftoken='))?.split('=').slice(1).join('=')
+  return document.cookie
+    .split('; ')
+    .find((item) => item.startsWith('reclamations_csrftoken='))
+    ?.split('=')
+    .slice(1)
+    .join('=')
 }
 
 export async function apiFetch<T>(path: string, init: RequestInit = {}): Promise<T> {
