@@ -29,6 +29,9 @@ export function buildApiUrl(path: string): string {
 export async function apiFetch<T>(path: string, init: RequestInit = {}): Promise<T> {
   const method = (init.method ?? 'GET').toUpperCase()
   const headers = new Headers(init.headers)
+  if (typeof init.body === 'string' && !headers.has('Content-Type')) {
+    headers.set('Content-Type', 'application/json')
+  }
   if (!['GET', 'HEAD', 'OPTIONS', 'TRACE'].includes(method)) {
     const token = csrfToken()
     if (token) headers.set('X-CSRFToken', decodeURIComponent(token))
@@ -36,7 +39,7 @@ export async function apiFetch<T>(path: string, init: RequestInit = {}): Promise
   const response = await fetch(buildApiUrl(path), {
     ...init,
     headers,
-    credentials: 'same-origin',
+    credentials: init.credentials ?? 'include',
   })
   if (!response.ok) throw new ApiError(response.status, `API request failed (${response.status})`)
   if (response.status === 204) return undefined as T
