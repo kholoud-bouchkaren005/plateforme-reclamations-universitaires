@@ -17,15 +17,6 @@ function csrfToken(): string | undefined {
     .join('=')
 }
 
-export function buildApiUrl(path: string): string {
-  const baseUrl = import.meta.env.VITE_API_URL?.trim().replace(/\/+$/, '')
-  if (!baseUrl || /^https?:\/\//i.test(path)) {
-    return path
-  }
-  const normalizedPath = path.startsWith('/') ? path : `/${path}`
-  return `${baseUrl}${normalizedPath}`
-}
-
 export async function apiFetch<T>(path: string, init: RequestInit = {}): Promise<T> {
   const method = (init.method ?? 'GET').toUpperCase()
   const headers = new Headers(init.headers)
